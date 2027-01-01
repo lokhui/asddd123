@@ -56,13 +56,13 @@ export function MarketplaceView({
         <div className="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-between">
           <div>
             <p className="text-xs font-medium text-emerald-900 tracking-wide">
-              .edu.tw 校園實名循環市集 · 動態信用擔保
+              世新大學 .edu.tw 校園實名循環市集 · 動態信用擔保
             </p>
             <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight mt-3 max-w-xl">
               讓每一件校園好物，安心交到下一位學弟妹手中
             </h1>
             <p className="mt-4 text-base text-slate-600 leading-relaxed max-w-xl">
-              告別社群二手版資訊雜亂與無故放鳥。拍照即自動辨識成色並參考校內歷史 P25–P75 成交價，於校園有監視器的安全熱點掃描動態 QR Code 完成面交。
+              專為世新同學打造的校園循環市集，告別社群二手版資訊雜亂與無故放鳥。拍照即自動辨識成色並參考校內歷史 P25–P75 成交價，於山洞口、言論廣場與圖書館等安全熱點掃描動態 QR Code 完成面交。
             </p>
           </div>
 

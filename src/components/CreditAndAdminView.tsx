@@ -332,7 +332,7 @@ export function CreditAndAdminView({
                   required
                   value={hsName}
                   onChange={(e) => setHsName(e.target.value)}
-                  placeholder="熱點名稱（例如：工程綜館一樓大廳）"
+                  placeholder="熱點名稱（例如：舍我樓（R樓）一樓大廳）"
                   className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"
                 />
                 <div className="grid grid-cols-2 gap-2">
@@ -340,7 +340,7 @@ export function CreditAndAdminView({
                     type="text"
                     value={hsArea}
                     onChange={(e) => setHsArea(e.target.value)}
-                    placeholder="區域（例如：工學院區）"
+                    placeholder="區域（例如：校本部／管院區）"
                     className="px-3 py-2 text-xs border border-slate-300 rounded-lg"
                   />
                   <input

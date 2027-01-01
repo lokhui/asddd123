@@ -26,8 +26,8 @@ export interface User {
   id: string;
   emailHash: string; // SHA-256 of normalized .edu.tw email (never exposed to public)
   displayName: string; // Public nickname (e.g. "林同學", never student ID)
-  university: string; // e.g. "國立臺灣大學"
-  domain: string; // e.g. "ntu.edu.tw"
+  university: string; // e.g. "世新大學"
+  domain: string; // e.g. "shu.edu.tw"
   role: UserRole;
   creditScore: number; // 0 ~ 150, initial 100
   completedTrades: number;
@@ -43,7 +43,7 @@ export interface PublicUserSummary {
   id: string;
   displayName: string;
   university: string;
-  verifiedBadge: string; // e.g. "已通過 國立臺灣大學認證"
+  verifiedBadge: string; // e.g. "已通過 世新大學認證"
   creditScore: number;
   fulfillmentRate: number; // percentage 0-100
   completedTrades: number;

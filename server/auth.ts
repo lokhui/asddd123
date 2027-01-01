@@ -21,6 +21,7 @@ const JWT_SECRET = resolveSigningSecret(process.env.JWT_SECRET, 'jwt');
 const QR_HMAC_SECRET = resolveSigningSecret(process.env.QR_HMAC_SECRET, 'qr-hmac');
 
 const UNIVERSITY_DOMAIN_MAP: Record<string, string> = {
+  'shu.edu.tw': '世新大學',
   'ntu.edu.tw': '國立臺灣大學',
   'nthu.edu.tw': '國立清華大學',
   'nycu.edu.tw': '國立陽明交通大學',
@@ -49,7 +50,7 @@ export function validateEduTwEmail(rawEmail: string): {
     return { valid: false, normalizedEmail, domain: '', university: '' };
   }
   const fullDomain = match[1].toLowerCase();
-  // Match root *.edu.tw domain (e.g., g.ntu.edu.tw -> ntu.edu.tw or direct ntu.edu.tw)
+  // Match root *.edu.tw domain (e.g., mail.shu.edu.tw / live.shu.edu.tw -> shu.edu.tw)
   const parts = fullDomain.split('.');
   const rootEduDomain = parts.length >= 3 ? parts.slice(-3).join('.') : fullDomain;
   const university =

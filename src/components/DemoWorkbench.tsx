@@ -160,7 +160,7 @@ export function DemoWorkbench({
     setOutcome('demo1', { status: 'running' });
     try {
       const randomNum = Math.floor(1000 + Math.random() * 8999);
-      const email = `b1190${randomNum}@ntu.edu.tw`;
+      const email = `a1130${randomNum}@mail.shu.edu.tw`;
       const reqRes = await apiFetch<{ previewOtp?: string; university: string }>(
         '/api/v1/auth/request-otp',
         {
@@ -230,7 +230,7 @@ export function DemoWorkbench({
             estimatedMaxPrice: aiRes.pricing.maxSuggested,
             images: [cleanDataUrl],
             keywords: aiRes.analysis.keywords,
-            pickupZone: '總圖書館一樓大廳',
+            pickupZone: '世新圖書館（L樓）一樓大廳',
           }),
         }
       );
@@ -288,7 +288,7 @@ export function DemoWorkbench({
     setOutcome('demo4', { status: 'running' });
     try {
       const target = products.find(
-        (p) => p.status === 'Listed' && p.sellerId !== 'stu_lin' && p.sellerId !== 'stu_wu_nthu'
+        (p) => p.status === 'Listed' && p.sellerId !== 'stu_lin' && p.sellerId !== 'stu_wu_shu'
       );
       if (!target) {
         throw new Error('目前沒有可搶購的 Listed 商品，請先點擊「重置示範資料」');
@@ -296,13 +296,13 @@ export function DemoWorkbench({
 
       const [buyerA, buyerB] = await Promise.all([
         getDemoSession('stu_lin'),
-        getDemoSession('stu_wu_nthu'),
+        getDemoSession('stu_wu_shu'),
       ]);
 
       const payload = JSON.stringify({
         targetType: 'product',
         productId: target.id,
-        hotspotId: 'hs_ntu_lib',
+        hotspotId: 'hs_shu_lib',
         meetupAt: new Date(Date.now() + 30 * 60_000).toISOString(),
         riskAcknowledged: true,
         expectedVersion: target.version,
@@ -365,7 +365,7 @@ export function DemoWorkbench({
           body: JSON.stringify({
             targetType: 'product',
             productId: target.id,
-            hotspotId: 'hs_ntu_lib',
+            hotspotId: 'hs_shu_lib',
             meetupAt: new Date(Date.now() + 60 * 60_000).toISOString(),
             riskAcknowledged: true,
             expectedVersion: target.version,
@@ -438,7 +438,7 @@ export function DemoWorkbench({
           body: JSON.stringify({
             targetType: 'product',
             productId: available[0].id,
-            hotspotId: 'hs_ntu_gate',
+            hotspotId: 'hs_shu_gate',
             meetupAt: new Date(Date.now() + 3 * 3600_000).toISOString(),
             riskAcknowledged: true,
             expectedVersion: available[0].version,
@@ -456,7 +456,7 @@ export function DemoWorkbench({
           body: JSON.stringify({
             targetType: 'product',
             productId: available[secondIdx].id,
-            hotspotId: 'hs_ntu_gate',
+            hotspotId: 'hs_shu_gate',
             meetupAt: new Date(Date.now() + 4 * 3600_000).toISOString(),
             riskAcknowledged: true,
             expectedVersion: available[secondIdx].version,
@@ -665,7 +665,7 @@ export function DemoWorkbench({
         body: JSON.stringify({
           targetType: 'product',
           productId: target.id,
-          hotspotId: 'hs_ntu_gate',
+          hotspotId: 'hs_shu_gate',
           meetupAt: new Date(Date.now() + 10 * 60_000).toISOString(),
           riskAcknowledged: true,
           expectedVersion: target.version,
@@ -756,9 +756,9 @@ export function DemoWorkbench({
         method: 'POST',
         useAdminToken: true,
         body: JSON.stringify({
-          name: `綜合體育館一樓服務台旁（示範熱點 #${suffix}）`,
-          university: '國立臺灣大學',
-          area: '新體運動區',
+          name: `傳播大廈一樓大廳服務台旁（示範熱點 #${suffix}）`,
+          university: '世新大學',
+          area: '傳播學院區',
           hasCctv: true,
           lightingLevel: '高亮度照明',
           hours: '07:00 - 22:00',

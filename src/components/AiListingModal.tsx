@@ -24,10 +24,10 @@ const CONDITIONS: ConditionLevel[] = [
 ];
 
 const PICKUP_ZONES = [
-  '總圖書館一樓大廳',
-  '學生活動中心超商前',
-  '校門口警衛室／捷運站周邊',
-  '男生／女生宿舍區',
+  '世新圖書館（L樓）一樓大廳',
+  '言論廣場／舍我樓前',
+  '山洞口警衛室／捷運景美站周邊',
+  '世新宿舍區／翠谷餐廳前',
 ];
 
 export function AiListingModal({ open, onClose, onPublished }: AiListingModalProps) {

@@ -14,10 +14,10 @@ interface BundlesViewProps {
 }
 
 const PICKUP_ZONES = [
-  '男生／女生宿舍區',
-  '校門口商圈',
-  '捷運公館站周邊',
-  '總圖書館一樓大廳',
+  '世新宿舍區／翠谷餐廳前',
+  '山洞口／木柵路商圈',
+  '捷運景美站周邊',
+  '世新圖書館（L樓）一樓大廳',
 ];
 
 export function BundlesView({
@@ -39,7 +39,7 @@ export function BundlesView({
 
   // Reserve modal state for a bundle
   const [reservingBundle, setReservingBundle] = useState<Bundle | null>(null);
-  const [hotspotId, setHotspotId] = useState(hotspots[0]?.id ?? 'hs_ntu_dorm');
+  const [hotspotId, setHotspotId] = useState(hotspots[0]?.id ?? 'hs_shu_mgmt');
   const [timePreset, setTimePreset] = useState<'now_5m' | 'soon_1h' | 'tomorrow_14' | 'custom'>('now_5m');
   const [customDateTime, setCustomDateTime] = useState(() => {
     const d = new Date(Date.now() + 2 * 3600_000);
@@ -227,7 +227,7 @@ export function BundlesView({
                     required
                     value={bundleTitle}
                     onChange={(e) => setBundleTitle(e.target.value)}
-                    placeholder="例如：水源宿舍退租・電風扇＋檯燈組"
+                    placeholder="例如：世新宿舍退租・電風扇＋檯燈組"
                     className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
                   />
                 </div>

@@ -114,7 +114,7 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="例如 b10902001@ntu.edu.tw"
+                placeholder="例如 a111010001@mail.shu.edu.tw"
                 className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-2 focus:outline-emerald-800"
               />
             </div>

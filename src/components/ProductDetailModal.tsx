@@ -30,7 +30,7 @@ export function ProductDetailModal({
   onRequireAuth,
   onInspectSellerCredit,
 }: ProductDetailModalProps) {
-  const [hotspotId, setHotspotId] = useState(hotspots[0]?.id ?? 'hs_ntu_lib');
+  const [hotspotId, setHotspotId] = useState(hotspots[0]?.id ?? 'hs_shu_lib');
   const [timePreset, setTimePreset] = useState<'now_5m' | 'soon_1h' | 'tomorrow_14' | 'custom'>('now_5m');
   const [customDateTime, setCustomDateTime] = useState(() =>
     toLocalDateTimeInputValue(new Date(Date.now() + 2 * 3600_000))
@@ -99,13 +99,13 @@ export function ProductDetailModal({
       });
       const buyerB = await apiFetch<{ token: string }>('/api/v1/auth/demo-session', {
         method: 'POST',
-        body: JSON.stringify({ userId: 'stu_wu_nthu' }),
+        body: JSON.stringify({ userId: 'stu_wu_shu' }),
       });
 
       const payload = JSON.stringify({
         targetType: 'product',
         productId: product.id,
-        hotspotId: selectedHotspot?.id ?? 'hs_ntu_lib',
+        hotspotId: selectedHotspot?.id ?? 'hs_shu_lib',
         meetupAt: computeMeetupIso(),
         riskAcknowledged: true,
         expectedVersion: product.version,
@@ -367,7 +367,7 @@ export function ProductDetailModal({
                 </button>
               )}
 
-              {isListed && !isOwner && product.sellerId !== 'stu_lin' && product.sellerId !== 'stu_wu_nthu' && (
+              {isListed && !isOwner && product.sellerId !== 'stu_lin' && product.sellerId !== 'stu_wu_shu' && (
                 <button
                   type="button"
                   disabled={submitting}

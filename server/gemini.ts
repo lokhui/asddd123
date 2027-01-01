@@ -27,7 +27,7 @@ export function getDemoSampleAnalysis(presetKey: DemoPresetKey): AiListingAnalys
     condition_level: '95% 新',
     suggested_title: 'Casio fx-991EX 工程科學計算機（含原廠滑蓋）',
     suggested_description:
-      '外觀保存約九五成新，螢幕清晰無刮痕、太陽能板與按鍵回饋皆測試正常，附原廠保護滑蓋，適合工學院工程數學、電路學與統計考試使用，歡迎相約校內安全面交熱點當場驗機取件。',
+      '外觀保存約九五成新，螢幕清晰無刮痕、太陽能板與按鍵回饋皆測試正常，附原廠保護滑蓋，適合世新大學統計、資管與財務課程考試使用，歡迎相約山洞口警衛室或圖書館大廳當場驗機取件。',
     keywords: ['計算機', 'Casio', '工程計算機', 'fx-991'],
     estimated_new_price_twd: 890,
   };
@@ -81,7 +81,7 @@ export async function analyzeProductImage(
   const ai = getAiClient();
 
   const prompt = [
-    '你是台灣大學校園二手循環市集「CampusLoop」的商品辨識與定價分析師。',
+    '你是世新大學校園二手循環市集「CampusLoop」的商品辨識與定價分析師。',
     '請仔細辨識這張商品主圖，並以繁體中文（台灣用語）輸出結構化 JSON。',
     '要求：',
     '1. category 必須從以下五類選一：教科書、小家電、租屋家具、3C 配件、生活日用品。',

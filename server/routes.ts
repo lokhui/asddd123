@@ -128,7 +128,7 @@ export function registerApiRoutes(app: Express) {
     const check = validateEduTwEmail(email);
     if (!check.valid) {
       res.status(400).json({
-        error: '僅開放台灣大專院校 .edu.tw 網域信箱註冊驗證（例如 b10902001@ntu.edu.tw）',
+        error: '僅開放台灣大專院校 .edu.tw 網域信箱註冊驗證（例如 a111010001@mail.shu.edu.tw）',
       });
       return;
     }
@@ -455,7 +455,7 @@ export function registerApiRoutes(app: Express) {
     const pickupZone =
       typeof req.body?.pickupZone === 'string' && req.body.pickupZone.trim()
         ? req.body.pickupZone.trim()
-        : '校門口警衛室旁';
+        : '山洞口警衛室旁廣場';
     const images = Array.isArray(req.body?.images)
       ? req.body.images.filter((img: unknown): img is string => typeof img === 'string' && img.length > 0).slice(0, 5)
       : [];
@@ -556,7 +556,7 @@ export function registerApiRoutes(app: Express) {
     const pickupZone =
       typeof req.body?.pickupZone === 'string' && req.body.pickupZone.trim()
         ? req.body.pickupZone.trim()
-        : '男生／女生宿舍區';
+        : '世新宿舍區／翠谷餐廳前';
 
     if (!title || itemIds.length < 2 || itemIds.length > 10) {
       res.status(400).json({ error: '畢業打包組合需填寫名稱並勾選 2 至 10 件上架中商品' });
@@ -1532,7 +1532,7 @@ export function registerApiRoutes(app: Express) {
     const university =
       typeof req.body?.university === 'string' && req.body.university.trim()
         ? req.body.university.trim()
-        : '國立臺灣大學';
+        : '世新大學';
     const area = typeof req.body?.area === 'string' && req.body.area.trim() ? req.body.area.trim() : '校內公共區';
     const hasCctv = Boolean(req.body?.hasCctv ?? true);
     const lightingLevel: '高亮度照明' | '標準照明' =
